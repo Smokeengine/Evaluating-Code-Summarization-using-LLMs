@@ -1,0 +1,100 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 0.0,
+    "avg_sbed": 47.04622268676758,
+    "avg_generation_time": 4.582509497801463,
+    "total_samples": 12
+  },
+  "by_model": {
+    "Claude": {
+      "bleu_score": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "sbed_score": {
+        "mean": 46.728858947753906,
+        "std": 9.73934555053711
+      },
+      "generation_time": 6.77270781993866
+    },
+    "GPT-3.5": {
+      "bleu_score": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "sbed_score": {
+        "mean": 45.93090057373047,
+        "std": 10.746274948120117
+      },
+      "generation_time": 1.3954877853393555
+    },
+    "GPT-4": {
+      "bleu_score": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "sbed_score": {
+        "mean": 48.47892379760742,
+        "std": 10.966239929199219
+      },
+      "generation_time": 5.579332888126373
+    }
+  },
+  "by_language": {
+    "java": {
+      "bleu_score": 0.0,
+      "sbed_score": 55.28672790527344
+    },
+    "python": {
+      "bleu_score": 0.0,
+      "sbed_score": 38.80572509765625
+    }
+  },
+  "best_performing_configs": {
+    "highest_bleu": {
+      "score": 0.0,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "zero-shot",
+        "bleu_score": 0.0,
+        "sbed_score": 41.703819274902344,
+        "generation_time": 1.2502522468566895,
+        "reference_summary": "str->list\n    Convert XML to URL List.\n    From Biligrab.",
+        "generated_summary": "The `sina_xml_to_url_list` function takes a string of XML data as input and converts it into a list of URLs. It parses the XML data using the `parseString` method, then iterates through each 'durl' node to extract the URL data from the 'url' tag within it. The function returns a list of URLs extracted from the XML data. Key algorithms used include parsing XML data and extracting specific elements using DOM methods. The important parameter is the XML data string, and the return value is a list of URLs.",
+        "summary_length": 88,
+        "token_efficiency": 0.0
+      }
+    },
+    "lowest_sbed": {
+      "score": 32.7972297668457,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 0.0,
+        "sbed_score": 32.7972297668457,
+        "generation_time": 1.3282909393310547,
+        "reference_summary": "str->list\n    Convert XML to URL List.\n    From Biligrab.",
+        "generated_summary": "Technical Summary:\n\n1. The main purpose and functionality of this Python function `sina_xml_to_url_list` is to convert XML data containing URLs into a list of URLs. This function is specifically designed for parsing XML data from the website Biligrab.\n\n2. The key algorithm used in this function involves parsing the XML data using the `parseString` method from the `xml.dom.minidom` module. It then iterates through the XML nodes with the tag name 'durl' and extracts the URL data from the 'url' tag within each node.\n\n3. The important parameter for this function is `xml_data`, which is a string containing XML data. The function returns a list `rawurl` containing the extracted URLs from the",
+        "summary_length": 111,
+        "token_efficiency": 0.0
+      }
+    },
+    "best_efficiency": {
+      "score": 0.0,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "zero-shot",
+        "bleu_score": 0.0,
+        "sbed_score": 41.703819274902344,
+        "generation_time": 1.2502522468566895,
+        "reference_summary": "str->list\n    Convert XML to URL List.\n    From Biligrab.",
+        "generated_summary": "The `sina_xml_to_url_list` function takes a string of XML data as input and converts it into a list of URLs. It parses the XML data using the `parseString` method, then iterates through each 'durl' node to extract the URL data from the 'url' tag within it. The function returns a list of URLs extracted from the XML data. Key algorithms used include parsing XML data and extracting specific elements using DOM methods. The important parameter is the XML data string, and the return value is a list of URLs.",
+        "summary_length": 88,
+        "token_efficiency": 0.0
+      }
+    }
+  }
+}

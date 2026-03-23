@@ -1,0 +1,103 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 3.442336082441837,
+    "avg_sbed": 38.49626922607422,
+    "avg_generation_time": 5.067073312503898,
+    "total_samples": 321
+  },
+  "by_model": {
+    "Claude": {
+      "bleu_score": {
+        "mean": 3.556419159664503,
+        "std": 3.6892836349891462
+      },
+      "sbed_score": {
+        "mean": 36.63142776489258,
+        "std": 17.621274948120117
+      },
+      "generation_time": 8.660626964804568
+    },
+    "GPT-3.5": {
+      "bleu_score": {
+        "mean": 3.9476219584090915,
+        "std": 3.9101819682293626
+      },
+      "sbed_score": {
+        "mean": 39.47617721557617,
+        "std": 15.090067863464355
+      },
+      "generation_time": 1.5239562531312307
+    },
+    "GPT-4": {
+      "bleu_score": {
+        "mean": 2.860044129349283,
+        "std": 3.4286543904958533
+      },
+      "sbed_score": {
+        "mean": 38.775123596191406,
+        "std": 15.230700492858887
+      },
+      "generation_time": 6.1845416565736135
+    }
+  },
+  "by_language": {
+    "java": {
+      "bleu_score": 4.02991860204758,
+      "sbed_score": 38.55952835083008
+    },
+    "python": {
+      "bleu_score": 2.982063108750672,
+      "sbed_score": 38.44670867919922
+    }
+  },
+  "best_performing_configs": {
+    "highest_bleu": {
+      "score": 19.799357183519547,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 19.799357183519547,
+        "sbed_score": 14.203458786010742,
+        "generation_time": 0.8801538944244385,
+        "reference_summary": "Parses the query string of a URL and returns the value of a parameter.\n\n    Args:\n        url: A URL.\n        param: A string representing the name of the parameter.\n\n    Returns:\n        The value of the parameter.",
+        "generated_summary": "Technical Summary: Parse the query string of a URL and retrieve the value of a specific parameter. Uses the parse_qs method from the urlparse library to extract the parameter value. Parameters include the URL and the parameter name, with the return value being the value of the specified parameter or None if not found.",
+        "summary_length": 54,
+        "token_efficiency": 0.36665476265776936,
+        "relative_improvement": 34.645191834550936
+      }
+    },
+    "lowest_sbed": {
+      "score": 8.217877388000488,
+      "config": {
+        "language": "python",
+        "model": "Claude",
+        "prompt_type": "few-shot",
+        "bleu_score": 14.350125322101492,
+        "sbed_score": 8.217877388000488,
+        "generation_time": 10.67554497718811,
+        "reference_summary": "Executes SQL using psycopg2 copy_expert method.\n        Necessary to execute COPY command without access to a superuser.\n\n        Note: if this method is called with a \"COPY FROM\" statement and\n        the specified input file does not exist, it creates an empty\n        file and no data is loaded, but the operation succeeds.\n        So if users want to be aware when the input file does not exist,\n        they have to check its existence by themselves.",
+        "generated_summary": "Technical Summary: Execute SQL COPY command using psycopg2.\n\nExecutes a SQL COPY command using the copy_expert method from the psycopg2 library. This allows executing COPY without superuser access.\n\nKey points:\n1. If called with a \"COPY FROM\" statement and the input file doesn't exist, it will create an empty file and succeed without loading data. Users must check file existence themselves.\n2. Opens the specified file in read/write mode. If it doesn't exist, an empty file is created first.\n3. Obtains a database connection and cursor using get_conn() and cursor() methods.\n4. Executes the SQL",
+        "summary_length": 95,
+        "token_efficiency": 0.15105395075896308,
+        "relative_improvement": 2.612223034990099
+      }
+    },
+    "best_efficiency": {
+      "score": 0.36665476265776936,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 19.799357183519547,
+        "sbed_score": 14.203458786010742,
+        "generation_time": 0.8801538944244385,
+        "reference_summary": "Parses the query string of a URL and returns the value of a parameter.\n\n    Args:\n        url: A URL.\n        param: A string representing the name of the parameter.\n\n    Returns:\n        The value of the parameter.",
+        "generated_summary": "Technical Summary: Parse the query string of a URL and retrieve the value of a specific parameter. Uses the parse_qs method from the urlparse library to extract the parameter value. Parameters include the URL and the parameter name, with the return value being the value of the specified parameter or None if not found.",
+        "summary_length": 54,
+        "token_efficiency": 0.36665476265776936,
+        "relative_improvement": 34.645191834550936
+      }
+    }
+  }
+}

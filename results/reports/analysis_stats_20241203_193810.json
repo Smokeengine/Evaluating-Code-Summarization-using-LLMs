@@ -1,0 +1,103 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 1.4769747020488833,
+    "avg_sbed": 49.5341911315918,
+    "avg_generation_time": 2.7768834431966147,
+    "total_samples": 6
+  },
+  "by_model": {
+    "Claude": {
+      "bleu_score": {
+        "mean": 1.3673158623244137,
+        "std": 1.0087982148988848
+      },
+      "sbed_score": {
+        "mean": 50.037109375,
+        "std": 6.529349327087402
+      },
+      "generation_time": 4.071944952011108
+    },
+    "GPT-3.5": {
+      "bleu_score": {
+        "mean": 1.84719434170972,
+        "std": 0.9693062046701577
+      },
+      "sbed_score": {
+        "mean": 47.84381103515625,
+        "std": 24.78966522216797
+      },
+      "generation_time": 1.103513240814209
+    },
+    "GPT-4": {
+      "bleu_score": {
+        "mean": 1.216413902112516,
+        "std": 0.8174703067888325
+      },
+      "sbed_score": {
+        "mean": 50.721656799316406,
+        "std": 13.865697860717773
+      },
+      "generation_time": 3.1551921367645264
+    }
+  },
+  "by_language": {
+    "java": {
+      "bleu_score": 2.13589798415601,
+      "sbed_score": 60.184329986572266
+    },
+    "python": {
+      "bleu_score": 0.8180514199417565,
+      "sbed_score": 38.88405227661133
+    }
+  },
+  "best_performing_configs": {
+    "highest_bleu": {
+      "score": 2.532597332078184,
+      "config": {
+        "language": "java",
+        "model": "GPT-3.5",
+        "prompt_type": "zero-shot",
+        "bleu_score": 2.532597332078184,
+        "sbed_score": 65.37274932861328,
+        "generation_time": 1.0714266300201416,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "This Java code is a method that efficiently emits values in an ordered manner to an observer. It checks the work-in-progress status and uses a compare-and-set operation to ensure only one thread is emitting values at a time. If the work-in-progress status is 0, it either directly emits the value to the observer if the queue is empty or adds the value to the queue. If the work-in-progress status is not 0, it adds the value to the queue and enters a draining loop to",
+        "summary_length": 85,
+        "token_efficiency": 0.029795262730331576,
+        "relative_improvement": NaN
+      }
+    },
+    "lowest_sbed": {
+      "score": 30.314868927001953,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "zero-shot",
+        "bleu_score": 1.1617913513412559,
+        "sbed_score": 30.314868927001953,
+        "generation_time": 1.1355998516082764,
+        "reference_summary": "str->list\n    Convert XML to URL List.\n    From Biligrab.",
+        "generated_summary": "The function sina_xml_to_url_list takes a string of XML data as input and converts it into a list of URLs. It uses the parseString method from the xml.dom.minidom module to parse the XML data and extract URLs from the 'durl' nodes. The function returns a list of URLs extracted from the XML data. The main purpose of this function is to extract URLs from XML data obtained from Biligrab.",
+        "summary_length": 68,
+        "token_efficiency": 0.01708516693148906,
+        "relative_improvement": NaN
+      }
+    },
+    "best_efficiency": {
+      "score": 0.031054386879526854,
+      "config": {
+        "language": "java",
+        "model": "Claude",
+        "prompt_type": "zero-shot",
+        "bleu_score": 2.080643920928299,
+        "sbed_score": 54.654056549072266,
+        "generation_time": 4.096590757369995,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "The provided Java code represents a method named `fastPathOrderedEmit` that efficiently emits a value to a downstream observer in an ordered manner. It utilizes a simple plain queue (`SimplePlainQueue`) to buffer values if necessary. The method employs atomic operations (`wip.get()` and `wip.compareAndSet()`) to ensure thread safety and avoid race conditions. If the queue is empty and no other emission is in progress, the value is directly accepte",
+        "summary_length": 67,
+        "token_efficiency": 0.031054386879526854,
+        "relative_improvement": NaN
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 1.899555390385526,
+    "avg_sbed": 48.733211517333984,
+    "avg_generation_time": 4.679538389046987,
+    "total_samples": 12
+  },
+  "by_model": {
+    "Claude": {
+      "bleu_score": {
+        "mean": 3.2336182522477097,
+        "std": 3.208694815346859
+      },
+      "sbed_score": {
+        "mean": 45.967185974121094,
+        "std": 3.1934962272644043
+      },
+      "generation_time": 6.7767250537872314
+    },
+    "GPT-3.5": {
+      "bleu_score": {
+        "mean": 1.639414064909007,
+        "std": 1.0474570116999486
+      },
+      "sbed_score": {
+        "mean": 50.53257369995117,
+        "std": 6.9499125480651855
+      },
+      "generation_time": 1.3156596422195435
+    },
+    "GPT-4": {
+      "bleu_score": {
+        "mean": 0.8256338539998622,
+        "std": 0.26373490188001547
+      },
+      "sbed_score": {
+        "mean": 49.699859619140625,
+        "std": 9.63957405090332
+      },
+      "generation_time": 5.946230471134186
+    }
+  },
+  "by_language": {
+    "java": {
+      "bleu_score": 2.860641597830322,
+      "sbed_score": 54.193145751953125
+    },
+    "python": {
+      "bleu_score": 0.9384691829407309,
+      "sbed_score": 43.27326583862305
+    }
+  },
+  "best_performing_configs": {
+    "highest_bleu": {
+      "score": 7.8835118073797865,
+      "config": {
+        "language": "java",
+        "model": "Claude",
+        "prompt_type": "few-shot",
+        "bleu_score": 7.8835118073797865,
+        "sbed_score": 47.61921691894531,
+        "generation_time": 8.229528188705444,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "Technical Summary: Optimized emission logic for ordered observables.\nTries to emit value directly to downstream if no contention, else queues.\nUses queue drain loop to emit queued values.\n@param value the value to emit\n@param delayError if true, delays errors until values emitted\n@param disposable allows disposing the emission process\n\nThe fastPathOrderedEmit method provides an optimized way to emit values to the downstream observer in an ordered manner. It tries to take a fast path and emit the value directly if there is no contention (wip == 0) and the queue is empty. If successful, it calls the accept method to deliver the value to the observer.\n\nIf",
+        "summary_length": 108,
+        "token_efficiency": 0.07299547969796098,
+        "relative_improvement": 263.92628489584615
+      }
+    },
+    "lowest_sbed": {
+      "score": 41.36263656616211,
+      "config": {
+        "language": "python",
+        "model": "GPT-4",
+        "prompt_type": "zero-shot",
+        "bleu_score": 0.47258182614214794,
+        "sbed_score": 41.36263656616211,
+        "generation_time": 5.8275370597839355,
+        "reference_summary": "str->list\n    Convert XML to URL List.\n    From Biligrab.",
+        "generated_summary": "The function `sina_xml_to_url_list` is designed to extract and convert URLs from an XML string into a list. It takes a single parameter, `xml_data`, which is a string representation of XML data. The function initializes an empty list `rawurl` to store the URLs extracted from the XML. It uses the `parseString` function from an XML parsing library to convert the string into a DOM (Document Object Model) tree structure. It then iterates over each `durl` element in the DOM using `getElementsByTagName`, extracting the first `url` sub-element from each `durl`. The text content of these `url` nodes (expected to be the URL) is retrieved and appended to the `rawurl` list",
+        "summary_length": 108,
+        "token_efficiency": 0.004375757649464333,
+        "relative_improvement": 64.08374866425679
+      }
+    },
+    "best_efficiency": {
+      "score": 0.07299547969796098,
+      "config": {
+        "language": "java",
+        "model": "Claude",
+        "prompt_type": "few-shot",
+        "bleu_score": 7.8835118073797865,
+        "sbed_score": 47.61921691894531,
+        "generation_time": 8.229528188705444,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "Technical Summary: Optimized emission logic for ordered observables.\nTries to emit value directly to downstream if no contention, else queues.\nUses queue drain loop to emit queued values.\n@param value the value to emit\n@param delayError if true, delays errors until values emitted\n@param disposable allows disposing the emission process\n\nThe fastPathOrderedEmit method provides an optimized way to emit values to the downstream observer in an ordered manner. It tries to take a fast path and emit the value directly if there is no contention (wip == 0) and the queue is empty. If successful, it calls the accept method to deliver the value to the observer.\n\nIf",
+        "summary_length": 108,
+        "token_efficiency": 0.07299547969796098,
+        "relative_improvement": 263.92628489584615
+      }
+    }
+  }
+}

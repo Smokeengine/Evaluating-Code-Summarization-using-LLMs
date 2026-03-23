@@ -1,0 +1,14 @@
+{
+  "execution_timestamp": "2024-12-07T15:42:39.532190",
+  "samples_per_language": 200,
+  "total_samples_processed": 400,
+  "models_used": [
+    "GPT-3.5",
+    "GPT-4",
+    "Claude"
+  ],
+  "prompt_types": [
+    "zero-shot",
+    "few-shot"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 1.322466208065159,
+    "avg_sbed": 52.25575256347656,
+    "avg_generation_time": 3.05360209941864,
+    "total_samples": 6
+  },
+  "by_model": {
+    "Claude": {
+      "bleu_score": {
+        "mean": 1.248407091932376,
+        "std": 0.8406358191253566
+      },
+      "sbed_score": {
+        "mean": 50.16108703613281,
+        "std": 6.70468282699585
+      },
+      "generation_time": 4.306923985481262
+    },
+    "GPT-3.5": {
+      "bleu_score": {
+        "mean": 1.5103260263625,
+        "std": 1.399907424712695
+      },
+      "sbed_score": {
+        "mean": 60.621337890625,
+        "std": 22.84320831298828
+      },
+      "generation_time": 1.3192023038864136
+    },
+    "GPT-4": {
+      "bleu_score": {
+        "mean": 1.2086655059006013,
+        "std": 0.7956163797085672
+      },
+      "sbed_score": {
+        "mean": 45.984825134277344,
+        "std": 8.633821487426758
+      },
+      "generation_time": 3.5346800088882446
+    }
+  },
+  "by_language": {
+    "java": {
+      "bleu_score": 2.0380958942566956,
+      "sbed_score": 61.25526809692383
+    },
+    "python": {
+      "bleu_score": 0.6068365218736225,
+      "sbed_score": 43.2562370300293
+    }
+  },
+  "best_performing_configs": {
+    "highest_bleu": {
+      "score": 2.500210059410243,
+      "config": {
+        "language": "java",
+        "model": "GPT-3.5",
+        "prompt_type": "zero-shot",
+        "bleu_score": 2.500210059410243,
+        "sbed_score": 76.77392578125,
+        "generation_time": 1.4071779251098633,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "This Java code is a method that efficiently emits values in an ordered manner to an observer. It checks the work-in-progress status and uses a compare-and-set operation to ensure only one thread is emitting values at a time. If the queue is empty, it directly emits the value to the observer, otherwise, it adds the value to the queue. The method then drains the queue by looping through its elements and emitting them to the observer. Key methods used include `compareAndSet`, `isEmpty`, `",
+        "summary_length": 83,
+        "token_efficiency": 0.030123012763978833,
+        "relative_improvement": NaN
+      }
+    },
+    "lowest_sbed": {
+      "score": 39.879791259765625,
+      "config": {
+        "language": "python",
+        "model": "GPT-4",
+        "prompt_type": "zero-shot",
+        "bleu_score": 0.6460797685855822,
+        "sbed_score": 39.879791259765625,
+        "generation_time": 3.0010430812835693,
+        "reference_summary": "str->list\n    Convert XML to URL List.\n    From Biligrab.",
+        "generated_summary": "The Python function `sina_xml_to_url_list(xml_data)` is designed to parse XML data and extract a list of URLs. It takes a string argument `xml_data` which is expected to be XML data. The function uses the `parseString` method from Python's built-in XML parsing library to convert the XML string into a Document Object Model (DOM) tree. It then iterates over each 'durl' element in the DOM tree, extracts the 'url' child element, and",
+        "summary_length": 70,
+        "token_efficiency": 0.009229710979794033,
+        "relative_improvement": NaN
+      }
+    },
+    "best_efficiency": {
+      "score": 0.030123012763978833,
+      "config": {
+        "language": "java",
+        "model": "GPT-3.5",
+        "prompt_type": "zero-shot",
+        "bleu_score": 2.500210059410243,
+        "sbed_score": 76.77392578125,
+        "generation_time": 1.4071779251098633,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "This Java code is a method that efficiently emits values in an ordered manner to an observer. It checks the work-in-progress status and uses a compare-and-set operation to ensure only one thread is emitting values at a time. If the queue is empty, it directly emits the value to the observer, otherwise, it adds the value to the queue. The method then drains the queue by looping through its elements and emitting them to the observer. Key methods used include `compareAndSet`, `isEmpty`, `",
+        "summary_length": 83,
+        "token_efficiency": 0.030123012763978833,
+        "relative_improvement": NaN
+      }
+    }
+  }
+}

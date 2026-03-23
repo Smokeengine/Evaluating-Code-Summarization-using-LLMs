@@ -1,0 +1,103 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 4.594040143398058,
+    "avg_sbed": 39.06270980834961,
+    "avg_generation_time": 2.7229033446366016,
+    "total_samples": 2205
+  },
+  "by_model": {
+    "Claude": {
+      "bleu_score": {
+        "mean": 4.564046974470836,
+        "std": 4.4752495362448785
+      },
+      "sbed_score": {
+        "mean": 37.24994659423828,
+        "std": 14.343554496765137
+      },
+      "generation_time": 4.687548444290791
+    },
+    "GPT-3.5": {
+      "bleu_score": {
+        "mean": 6.005239381526696,
+        "std": 6.019094718621498
+      },
+      "sbed_score": {
+        "mean": 38.520782470703125,
+        "std": 15.984492301940918
+      },
+      "generation_time": 0.9321530163288116
+    },
+    "GPT-4": {
+      "bleu_score": {
+        "mean": 3.2055232392706317,
+        "std": 3.4102438294064212
+      },
+      "sbed_score": {
+        "mean": 40.97553634643555,
+        "std": 15.632148742675781
+      },
+      "generation_time": 3.0278908163309097
+    }
+  },
+  "by_language": {
+    "java": {
+      "bleu_score": 3.6006244684086672,
+      "sbed_score": 46.12056350708008
+    },
+    "python": {
+      "bleu_score": 5.426025771201673,
+      "sbed_score": 33.151756286621094
+    }
+  },
+  "best_performing_configs": {
+    "highest_bleu": {
+      "score": 39.212873192219604,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 39.212873192219604,
+        "sbed_score": 3.2921314239501953,
+        "generation_time": 0.87677001953125,
+        "reference_summary": "Executes SQL using psycopg2 copy_expert method.\n        Necessary to execute COPY command without access to a superuser.\n\n        Note: if this method is called with a \"COPY FROM\" statement and\n        the specified input file does not exist, it creates an empty\n        file and no data is loaded, but the operation succeeds.\n        So if users want to be aware when the input file does not exist,\n        they have to check its existence by themselves.",
+        "generated_summary": "Technical Summary: Execute SQL using psycopg2 copy_expert method to perform COPY command without superuser access. Note that if the method is used with a \"COPY FROM\" statement and the specified input file does not exist, it creates an empty file without loading data, but the operation succeeds. Users must manually check for the existence of the input file if they want to be notified when it is missing.",
+        "summary_length": 68,
+        "token_efficiency": 0.5766598998855824,
+        "relative_improvement": 22.772392578075433
+      }
+    },
+    "lowest_sbed": {
+      "score": 3.2921314239501953,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 39.212873192219604,
+        "sbed_score": 3.2921314239501953,
+        "generation_time": 0.87677001953125,
+        "reference_summary": "Executes SQL using psycopg2 copy_expert method.\n        Necessary to execute COPY command without access to a superuser.\n\n        Note: if this method is called with a \"COPY FROM\" statement and\n        the specified input file does not exist, it creates an empty\n        file and no data is loaded, but the operation succeeds.\n        So if users want to be aware when the input file does not exist,\n        they have to check its existence by themselves.",
+        "generated_summary": "Technical Summary: Execute SQL using psycopg2 copy_expert method to perform COPY command without superuser access. Note that if the method is used with a \"COPY FROM\" statement and the specified input file does not exist, it creates an empty file without loading data, but the operation succeeds. Users must manually check for the existence of the input file if they want to be notified when it is missing.",
+        "summary_length": 68,
+        "token_efficiency": 0.5766598998855824,
+        "relative_improvement": 22.772392578075433
+      }
+    },
+    "best_efficiency": {
+      "score": 1.8785040516506966,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 33.81307292971254,
+        "sbed_score": 13.573360443115234,
+        "generation_time": 0.3794889450073242,
+        "reference_summary": "Get the current date and time in UTC\n    :return:",
+        "generated_summary": "Technical Summary: Get the current date and time in UTC. Returns a datetime object with UTC timezone information.",
+        "summary_length": 18,
+        "token_efficiency": 1.8785040516506966,
+        "relative_improvement": 22.772392578075433
+      }
+    }
+  }
+}

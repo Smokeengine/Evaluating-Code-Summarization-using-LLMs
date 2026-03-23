@@ -1,0 +1,103 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 3.7274514556578513,
+    "avg_sbed": 37.779544830322266,
+    "avg_generation_time": 4.122927961945534,
+    "total_samples": 1200
+  },
+  "by_model": {
+    "Claude": {
+      "bleu_score": {
+        "mean": 4.2303982445349,
+        "std": 4.348978052991719
+      },
+      "sbed_score": {
+        "mean": 36.29072570800781,
+        "std": 14.80126667022705
+      },
+      "generation_time": 6.600552524328232
+    },
+    "GPT-3.5": {
+      "bleu_score": {
+        "mean": 4.072627439076773,
+        "std": 4.108108563309112
+      },
+      "sbed_score": {
+        "mean": 38.94255447387695,
+        "std": 14.370710372924805
+      },
+      "generation_time": 1.4287523138523102
+    },
+    "GPT-4": {
+      "bleu_score": {
+        "mean": 2.8793286833618827,
+        "std": 2.9764007275718054
+      },
+      "sbed_score": {
+        "mean": 38.105350494384766,
+        "std": 14.383221626281738
+      },
+      "generation_time": 4.339479047656059
+    }
+  },
+  "by_language": {
+    "java": {
+      "bleu_score": 3.3276612994295807,
+      "sbed_score": 42.81418991088867
+    },
+    "python": {
+      "bleu_score": 4.127241611886123,
+      "sbed_score": 32.744903564453125
+    }
+  },
+  "best_performing_configs": {
+    "highest_bleu": {
+      "score": 26.31059945386917,
+      "config": {
+        "language": "python",
+        "model": "Claude",
+        "prompt_type": "zero-shot",
+        "bleu_score": 26.31059945386917,
+        "sbed_score": 26.33534049987793,
+        "generation_time": 6.376374959945679,
+        "reference_summary": "Exports data from a Cloud SQL instance to a Cloud Storage bucket as a SQL dump\n        or CSV file.\n\n        :param instance: Database instance ID of the Cloud SQL instance. This does not include the\n            project ID.\n        :type instance: str\n        :param body: The request body, as described in\n            https://cloud.google.com/sql/docs/mysql/admin-api/v1beta4/instances/export#request-body\n        :type body: dict\n        :param project_id: Project ID of the project that contains the instance. If set\n            to None or missing, the default project_id from the GCP connection is used.\n        :type project_id: str\n        :return: None",
+        "generated_summary": "The provided Python code defines a method called `export_instance` that exports data from a Cloud SQL instance to a Cloud Storage bucket as a SQL dump or CSV file. It uses the Google Cloud Platform (GCP) API to initiate the export operation and waits for the operation to complete. The method takes the instance ID, request body, and optional project ID as parameters. It raises an `AirflowException` if the export operation fails. The method returns `None` upon successful completion of the export operation.",
+        "summary_length": 83,
+        "token_efficiency": 0.31699517414300205,
+        "relative_improvement": 11.725788946686526
+      }
+    },
+    "lowest_sbed": {
+      "score": 10.61277961730957,
+      "config": {
+        "language": "python",
+        "model": "Claude",
+        "prompt_type": "few-shot",
+        "bleu_score": 7.853745599504418,
+        "sbed_score": 10.61277961730957,
+        "generation_time": 6.025140047073364,
+        "reference_summary": "Retrieve Cloud SQL Proxy runner. It is used to manage the proxy\n        lifecycle per task.\n\n        :return: The Cloud SQL Proxy runner.\n        :rtype: CloudSqlProxyRunner",
+        "generated_summary": "Technical Summary: Retrieve Cloud SQL Proxy runner for managing proxy lifecycle per task.\n\n1. Main purpose and functionality:\n   - This function is used to retrieve an instance of the CloudSqlProxyRunner class.\n   - The CloudSqlProxyRunner is responsible for managing the lifecycle of the Cloud SQL Proxy for each task.\n   - It ensures that the proxy is properly initialized and can be used to establish a connection to the Cloud SQL instance.\n\n2. Key algorithms or methods used:\n   - The function first checks if the `use_proxy` attribute is set to True. If not, it raises an AirflowException indicating that the proxy runner can only be retrieved when `use_",
+        "summary_length": 106,
+        "token_efficiency": 0.0740919396179662,
+        "relative_improvement": 11.725788946686526
+      }
+    },
+    "best_efficiency": {
+      "score": 0.4936665957566215,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 17.27833085148175,
+        "sbed_score": 15.908980369567871,
+        "generation_time": 0.7212910652160645,
+        "reference_summary": "Get the current date and time in UTC\n    :return:",
+        "generated_summary": "Technical Summary: Get the current date and time in UTC. Uses the datetime module to retrieve the current UTC time and sets the timezone information to UTC. Returns the current datetime object in UTC timezone.",
+        "summary_length": 35,
+        "token_efficiency": 0.4936665957566215,
+        "relative_improvement": 22.740328309266797
+      }
+    }
+  }
+}

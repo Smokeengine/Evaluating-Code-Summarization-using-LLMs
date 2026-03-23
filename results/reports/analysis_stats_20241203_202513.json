@@ -1,0 +1,103 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 1.4832630577730619,
+    "avg_sbed": 50.8646125793457,
+    "avg_generation_time": 3.106808344523112,
+    "total_samples": 12
+  },
+  "by_model": {
+    "Claude": {
+      "bleu_score": {
+        "mean": 1.471957477520505,
+        "std": 1.0221465491608408
+      },
+      "sbed_score": {
+        "mean": 50.323486328125,
+        "std": 8.86877727508545
+      },
+      "generation_time": 5.141795039176941
+    },
+    "GPT-3.5": {
+      "bleu_score": {
+        "mean": 1.4030316425845035,
+        "std": 1.170890401823413
+      },
+      "sbed_score": {
+        "mean": 54.922325134277344,
+        "std": 13.463685035705566
+      },
+      "generation_time": 1.2234612703323364
+    },
+    "GPT-4": {
+      "bleu_score": {
+        "mean": 1.5748000532141764,
+        "std": 0.9315836215708585
+      },
+      "sbed_score": {
+        "mean": 47.34803009033203,
+        "std": 9.837878227233887
+      },
+      "generation_time": 2.9551687240600586
+    }
+  },
+  "by_language": {
+    "java": {
+      "bleu_score": 2.282398779742278,
+      "sbed_score": 59.154972076416016
+    },
+    "python": {
+      "bleu_score": 0.6841273358038452,
+      "sbed_score": 42.57425308227539
+    }
+  },
+  "best_performing_configs": {
+    "highest_bleu": {
+      "score": 3.011585587646924,
+      "config": {
+        "language": "java",
+        "model": "GPT-3.5",
+        "prompt_type": "zero-shot",
+        "bleu_score": 3.011585587646924,
+        "sbed_score": 73.35728454589844,
+        "generation_time": 1.0814590454101562,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "This Java code is a method that efficiently emits values in an ordered manner to an observer. It checks the work-in-progress status, queues the value if necessary, and then drains the queue to emit values to the observer. Key methods used include compareAndSet(), isEmpty(), offer(), accept(), leave(), enter(), and drainLoop(). Important parameters include the value to be emitted, a flag for delaying errors, and a disposable object. The method returns void.",
+        "summary_length": 71,
+        "token_efficiency": 0.042416698417562314,
+        "relative_improvement": -49.14666940476955
+      }
+    },
+    "lowest_sbed": {
+      "score": 37.22291564941406,
+      "config": {
+        "language": "python",
+        "model": "GPT-4",
+        "prompt_type": "few-shot",
+        "bleu_score": 1.1032544248572387,
+        "sbed_score": 37.22291564941406,
+        "generation_time": 2.555377960205078,
+        "reference_summary": "str->list\n    Convert XML to URL List.\n    From Biligrab.",
+        "generated_summary": "Technical Summary: Converts XML data to a list of URLs.\n\n    :param xml_data: XML data in string format to be converted\n    :return: a list of URLs extracted from the XML data\n\nThe function `sina_xml_to_url_list` is designed to convert XML data into a list of URLs. The main functionality of this function is to parse the XML data and extract the URLs contained within it.\n\nThe function uses the `parseString` method from the `xml.dom.minidom",
+        "summary_length": 72,
+        "token_efficiency": 0.015322978123017203,
+        "relative_improvement": 72.82228216997733
+      }
+    },
+    "best_efficiency": {
+      "score": 0.042416698417562314,
+      "config": {
+        "language": "java",
+        "model": "GPT-3.5",
+        "prompt_type": "zero-shot",
+        "bleu_score": 3.011585587646924,
+        "sbed_score": 73.35728454589844,
+        "generation_time": 1.0814590454101562,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "This Java code is a method that efficiently emits values in an ordered manner to an observer. It checks the work-in-progress status, queues the value if necessary, and then drains the queue to emit values to the observer. Key methods used include compareAndSet(), isEmpty(), offer(), accept(), leave(), enter(), and drainLoop(). Important parameters include the value to be emitted, a flag for delaying errors, and a disposable object. The method returns void.",
+        "summary_length": 71,
+        "token_efficiency": 0.042416698417562314,
+        "relative_improvement": -49.14666940476955
+      }
+    }
+  }
+}

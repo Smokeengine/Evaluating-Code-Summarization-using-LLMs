@@ -1,0 +1,20 @@
+Model Performance Comparison Report
+==================================================
+
+        bleu_score                   sbed_score                          generation_time      
+              mean   std   min   max       mean    std        min    max            mean   std
+model                                                                                         
+Claude        1.38  1.03  0.65  2.11  52.080002   9.41  45.419998  58.73            4.36  0.30
+GPT-3.5       1.93  1.09  1.16  2.70  38.900002  12.14  30.309999  47.48            1.05  0.08
+GPT-4         1.20  0.79  0.65  1.76  49.790001  13.02  40.580002  59.00            3.16  0.25
+
+
+Performance by Programming Language
+----------------------------------------
+model    language
+Claude   java        2.11
+         python      0.65
+GPT-3.5  java        2.70
+         python      1.16
+GPT-4    java        1.76
+         python      0.65

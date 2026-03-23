@@ -1,0 +1,103 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 4.640371954889749,
+    "avg_sbed": 48.13624954223633,
+    "avg_generation_time": 3.1213769714037576,
+    "total_samples": 12
+  },
+  "by_model": {
+    "Claude": {
+      "bleu_score": {
+        "mean": 4.3199332523941525,
+        "std": 5.092728989311104
+      },
+      "sbed_score": {
+        "mean": 45.78688049316406,
+        "std": 11.355325698852539
+      },
+      "generation_time": 4.83346551656723
+    },
+    "GPT-3.5": {
+      "bleu_score": {
+        "mean": 4.700497611900878,
+        "std": 6.675948831488189
+      },
+      "sbed_score": {
+        "mean": 52.94114303588867,
+        "std": 13.03521728515625
+      },
+      "generation_time": 1.3719963431358337
+    },
+    "GPT-4": {
+      "bleu_score": {
+        "mean": 4.900685000374217,
+        "std": 8.06672833254292
+      },
+      "sbed_score": {
+        "mean": 45.680728912353516,
+        "std": 12.914868354797363
+      },
+      "generation_time": 3.1586690545082092
+    }
+  },
+  "by_language": {
+    "java": {
+      "bleu_score": 7.817572702716736,
+      "sbed_score": 55.98663330078125
+    },
+    "python": {
+      "bleu_score": 1.4631712070627618,
+      "sbed_score": 40.28586959838867
+    }
+  },
+  "best_performing_configs": {
+    "highest_bleu": {
+      "score": 16.996481348464474,
+      "config": {
+        "language": "java",
+        "model": "GPT-4",
+        "prompt_type": "few-shot",
+        "bleu_score": 16.996481348464474,
+        "sbed_score": 48.23908996582031,
+        "generation_time": 3.890658140182495,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "Technical Summary: Emits values to an observer efficiently, respecting backpressure and error handling conditions.\n@param value the value to emit\n@param delayError if true, errors are delayed until all values are emitted\n@param disposable the disposable resource associated with this operation\n\nKey Elements in Summary:\n- Clear statement of purpose: The method is designed to emit values to an observer efficiently while managing backpressure and handling errors appropriately.\n- Technical terminology: Uses terms like \"fastPath\", \"orderedEmit\", \"back",
+        "summary_length": 77,
+        "token_efficiency": 0.22073352400603213,
+        "relative_improvement": 2099.765446005191
+      }
+    },
+    "lowest_sbed": {
+      "score": 34.3010368347168,
+      "config": {
+        "language": "python",
+        "model": "Claude",
+        "prompt_type": "zero-shot",
+        "bleu_score": 1.320902480904453,
+        "sbed_score": 34.3010368347168,
+        "generation_time": 3.7611920833587646,
+        "reference_summary": "str->list\n    Convert XML to URL List.\n    From Biligrab.",
+        "generated_summary": "Technical Summary:\n\n1. Primary Purpose:\n   - The `sina_xml_to_url_list` function converts XML data into a list of URLs.\n   - It is specifically designed to handle XML data from Biligrab.\n\n2. Key Components:\n   - The function takes a single parameter `xml_data` of type `str`, representing the XML data to be parsed.\n   - It utilizes the `parseString` function from a DOM (",
+        "summary_length": 59,
+        "token_efficiency": 0.022388177642448354,
+        "relative_improvement": 70.43980791265034
+      }
+    },
+    "best_efficiency": {
+      "score": 0.3055236545284495,
+      "config": {
+        "language": "java",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 14.665135417365574,
+        "sbed_score": 53.60237503051758,
+        "generation_time": 2.333523988723755,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "Technical Summary: Efficiently emits ordered values to observer, handling concurrency and queue management.\n@param value the value to emit\n@param delayError flag indicating error handling delay\n@param disposable the disposable resource\n@param observer the target observer\n@param q the queue for buffering values\n@param wip the work-in-progress indicator",
+        "summary_length": 48,
+        "token_efficiency": 0.3055236545284495,
+        "relative_improvement": 1820.3174690181843
+      }
+    }
+  }
+}

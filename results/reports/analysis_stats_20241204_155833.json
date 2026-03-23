@@ -1,0 +1,103 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 1.4046235438074248,
+    "avg_sbed": 47.61808776855469,
+    "avg_generation_time": 4.149065375328064,
+    "total_samples": 12
+  },
+  "by_model": {
+    "Claude": {
+      "bleu_score": {
+        "mean": 1.2161738006635616,
+        "std": 0.7149570152919438
+      },
+      "sbed_score": {
+        "mean": 47.96171951293945,
+        "std": 13.331616401672363
+      },
+      "generation_time": 7.2345611453056335
+    },
+    "GPT-3.5": {
+      "bleu_score": {
+        "mean": 1.8835565426202332,
+        "std": 1.0980231810157088
+      },
+      "sbed_score": {
+        "mean": 45.881168365478516,
+        "std": 14.053262710571289
+      },
+      "generation_time": 1.3336116671562195
+    },
+    "GPT-4": {
+      "bleu_score": {
+        "mean": 1.114140288138479,
+        "std": 0.5019716901915224
+      },
+      "sbed_score": {
+        "mean": 49.01136779785156,
+        "std": 11.12686538696289
+      },
+      "generation_time": 3.879023313522339
+    }
+  },
+  "by_language": {
+    "java": {
+      "bleu_score": 2.0446291403206067,
+      "sbed_score": 57.781890869140625
+    },
+    "python": {
+      "bleu_score": 0.7646179472942426,
+      "sbed_score": 37.45428466796875
+    }
+  },
+  "best_performing_configs": {
+    "highest_bleu": {
+      "score": 2.9470264307640095,
+      "config": {
+        "language": "java",
+        "model": "GPT-3.5",
+        "prompt_type": "zero-shot",
+        "bleu_score": 2.9470264307640095,
+        "sbed_score": 56.98591613769531,
+        "generation_time": 1.537018060684204,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "This Java code defines a method `fastPathOrderedEmit` that is used to emit values in a specific order while handling concurrency. It checks the work-in-progress status, queues values if necessary, and then drains the queue in a loop. Key methods used include `compareAndSet`, `isEmpty`, `offer`, `accept`, `leave`, `enter`, and `drainLoop`. Important parameters include the value to emit, a boolean flag for error handling delay, and a disposable object.",
+        "summary_length": 67,
+        "token_efficiency": 0.04398546911588074,
+        "relative_improvement": -9.239358131242618
+      }
+    },
+    "lowest_sbed": {
+      "score": 30.12099838256836,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 1.2209517248188828,
+        "sbed_score": 30.12099838256836,
+        "generation_time": 1.0151333808898926,
+        "reference_summary": "str->list\n    Convert XML to URL List.\n    From Biligrab.",
+        "generated_summary": "Technical Summary:\n\n1. The main purpose and functionality of this Python function `sina_xml_to_url_list` is to convert XML data containing URLs into a list of URLs. This function is specifically designed for use with Biligrab.\n\n2. The key algorithm used in this function involves parsing the XML data using the `parseString` method from the `xml.dom.minidom` module. It then iterates through the XML nodes with the tag name 'durl' and extracts the URL data",
+        "summary_length": 72,
+        "token_efficiency": 0.016957662844706706,
+        "relative_improvement": 76.56366711677359
+      }
+    },
+    "best_efficiency": {
+      "score": 0.04398546911588074,
+      "config": {
+        "language": "java",
+        "model": "GPT-3.5",
+        "prompt_type": "zero-shot",
+        "bleu_score": 2.9470264307640095,
+        "sbed_score": 56.98591613769531,
+        "generation_time": 1.537018060684204,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "This Java code defines a method `fastPathOrderedEmit` that is used to emit values in a specific order while handling concurrency. It checks the work-in-progress status, queues values if necessary, and then drains the queue in a loop. Key methods used include `compareAndSet`, `isEmpty`, `offer`, `accept`, `leave`, `enter`, and `drainLoop`. Important parameters include the value to emit, a boolean flag for error handling delay, and a disposable object.",
+        "summary_length": 67,
+        "token_efficiency": 0.04398546911588074,
+        "relative_improvement": -9.239358131242618
+      }
+    }
+  }
+}

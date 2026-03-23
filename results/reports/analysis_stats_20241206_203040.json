@@ -1,0 +1,103 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 3.9530119710435003,
+    "avg_sbed": 38.273380279541016,
+    "avg_generation_time": 4.88584992647171,
+    "total_samples": 600
+  },
+  "by_model": {
+    "Claude": {
+      "bleu_score": {
+        "mean": 4.442495129217049,
+        "std": 4.401521909971175
+      },
+      "sbed_score": {
+        "mean": 36.93557357788086,
+        "std": 14.809784889221191
+      },
+      "generation_time": 8.628117631673813
+    },
+    "GPT-3.5": {
+      "bleu_score": {
+        "mean": 4.331785922572095,
+        "std": 4.306549858441913
+      },
+      "sbed_score": {
+        "mean": 39.424617767333984,
+        "std": 14.605962753295898
+      },
+      "generation_time": 1.5044138610363007
+    },
+    "GPT-4": {
+      "bleu_score": {
+        "mean": 3.0847548613413567,
+        "std": 3.1692875474461193
+      },
+      "sbed_score": {
+        "mean": 38.4599494934082,
+        "std": 14.582542419433594
+      },
+      "generation_time": 4.525018286705017
+    }
+  },
+  "by_language": {
+    "java": {
+      "bleu_score": 3.697397271240766,
+      "sbed_score": 41.86964797973633
+    },
+    "python": {
+      "bleu_score": 4.208626670846235,
+      "sbed_score": 34.67710876464844
+    }
+  },
+  "best_performing_configs": {
+    "highest_bleu": {
+      "score": 23.476041048591608,
+      "config": {
+        "language": "python",
+        "model": "Claude",
+        "prompt_type": "few-shot",
+        "bleu_score": 23.476041048591608,
+        "sbed_score": 11.873465538024902,
+        "generation_time": 11.236284971237183,
+        "reference_summary": "Executes SQL using psycopg2 copy_expert method.\n        Necessary to execute COPY command without access to a superuser.\n\n        Note: if this method is called with a \"COPY FROM\" statement and\n        the specified input file does not exist, it creates an empty\n        file and no data is loaded, but the operation succeeds.\n        So if users want to be aware when the input file does not exist,\n        they have to check its existence by themselves.",
+        "generated_summary": "Technical Summary: Execute SQL COPY command using psycopg2 copy_expert method. Allows COPY without superuser privileges. Creates empty file if input file doesn't exist for COPY FROM. Truncates file after copy.\n\n1. Main purpose and functionality:\n   - Executes SQL COPY command using the psycopg2 copy_expert method.\n   - Enables executing COPY command without requiring superuser access.\n   - If called with a \"COPY FROM\" statement and the specified input file doesn't exist, it creates an empty file and proceeds with the operation, but no data is loaded.\n\n2. Key algorithms or methods used:\n   - Uses the ps",
+        "summary_length": 94,
+        "token_efficiency": 0.24974511753820858,
+        "relative_improvement": 20.05917482994003
+      }
+    },
+    "lowest_sbed": {
+      "score": 11.873465538024902,
+      "config": {
+        "language": "python",
+        "model": "Claude",
+        "prompt_type": "few-shot",
+        "bleu_score": 23.476041048591608,
+        "sbed_score": 11.873465538024902,
+        "generation_time": 11.236284971237183,
+        "reference_summary": "Executes SQL using psycopg2 copy_expert method.\n        Necessary to execute COPY command without access to a superuser.\n\n        Note: if this method is called with a \"COPY FROM\" statement and\n        the specified input file does not exist, it creates an empty\n        file and no data is loaded, but the operation succeeds.\n        So if users want to be aware when the input file does not exist,\n        they have to check its existence by themselves.",
+        "generated_summary": "Technical Summary: Execute SQL COPY command using psycopg2 copy_expert method. Allows COPY without superuser privileges. Creates empty file if input file doesn't exist for COPY FROM. Truncates file after copy.\n\n1. Main purpose and functionality:\n   - Executes SQL COPY command using the psycopg2 copy_expert method.\n   - Enables executing COPY command without requiring superuser access.\n   - If called with a \"COPY FROM\" statement and the specified input file doesn't exist, it creates an empty file and proceeds with the operation, but no data is loaded.\n\n2. Key algorithms or methods used:\n   - Uses the ps",
+        "summary_length": 94,
+        "token_efficiency": 0.24974511753820858,
+        "relative_improvement": 20.05917482994003
+      }
+    },
+    "best_efficiency": {
+      "score": 0.39612339012942355,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 22.579033237377143,
+        "sbed_score": 19.317960739135742,
+        "generation_time": 0.7779080867767334,
+        "reference_summary": "Parses the query string of a URL and returns the value of a parameter.\n\n    Args:\n        url: A URL.\n        param: A string representing the name of the parameter.\n\n    Returns:\n        The value of the parameter.",
+        "generated_summary": "Technical Summary: Parse the query string of a URL and extract the value of a specified parameter. Utilizes the parse_qs method from the urllib.parse module to extract the parameter value from the URL query string. Takes in the URL and the parameter name as input and returns the value of the parameter if found, otherwise returns None.",
+        "summary_length": 57,
+        "token_efficiency": 0.39612339012942355,
+        "relative_improvement": 21.600178577865726
+      }
+    }
+  }
+}

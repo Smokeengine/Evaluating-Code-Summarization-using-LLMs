@@ -1,0 +1,103 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 4.320488631587832,
+    "avg_sbed": 37.55150604248047,
+    "avg_generation_time": 3.6519246753877965,
+    "total_samples": 1626
+  },
+  "by_model": {
+    "Claude": {
+      "bleu_score": {
+        "mean": 4.487140434607648,
+        "std": 4.535190653755657
+      },
+      "sbed_score": {
+        "mean": 35.025657653808594,
+        "std": 13.815821647644043
+      },
+      "generation_time": 6.0664424711549785
+    },
+    "GPT-3.5": {
+      "bleu_score": {
+        "mean": 5.862443596306512,
+        "std": 6.073583001764189
+      },
+      "sbed_score": {
+        "mean": 37.61477279663086,
+        "std": 16.362661361694336
+      },
+      "generation_time": 1.2124907120068869
+    },
+    "GPT-4": {
+      "bleu_score": {
+        "mean": 2.660210886725083,
+        "std": 2.8671160429870364
+      },
+      "sbed_score": {
+        "mean": 39.281593322753906,
+        "std": 15.43834114074707
+      },
+      "generation_time": 4.377051003774008
+    }
+  },
+  "by_language": {
+    "java": {
+      "bleu_score": 3.7107035417436434,
+      "sbed_score": 44.76079559326172
+    },
+    "python": {
+      "bleu_score": 4.812381937395478,
+      "sbed_score": 31.73601531982422
+    }
+  },
+  "best_performing_configs": {
+    "highest_bleu": {
+      "score": 39.168869907645096,
+      "config": {
+        "language": "java",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 39.168869907645096,
+        "sbed_score": 25.62605094909668,
+        "generation_time": 0.6155750751495361,
+        "reference_summary": "Replaces the resource at the specified index and returns the old resource.\n@param index the index of the resource to replace\n@param resource the new resource\n@return the old resource, can be null",
+        "generated_summary": "Technical Summary: Replaces a resource at a specified index in a thread-safe manner.\n@param index the index of the resource to replace\n@param resource the new resource to set\n@return the replaced resource or null if index was cancelled",
+        "summary_length": 39,
+        "token_efficiency": 1.0043299976319255,
+        "relative_improvement": 211.88936665207655
+      }
+    },
+    "lowest_sbed": {
+      "score": 2.9961049556732178,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 16.46850678049054,
+        "sbed_score": 2.9961049556732178,
+        "generation_time": 1.1228108406066895,
+        "reference_summary": "Executes SQL using psycopg2 copy_expert method.\n        Necessary to execute COPY command without access to a superuser.\n\n        Note: if this method is called with a \"COPY FROM\" statement and\n        the specified input file does not exist, it creates an empty\n        file and no data is loaded, but the operation succeeds.\n        So if users want to be aware when the input file does not exist,\n        they have to check its existence by themselves.",
+        "generated_summary": "Technical Summary: Execute SQL using psycopg2 copy_expert method to perform COPY command without superuser access. If \"COPY FROM\" statement is used and the input file specified does not exist, an empty file is created without loading data, but the operation succeeds. Users must manually check for the existence of the input file if they want to be notified when it is missing.",
+        "summary_length": 62,
+        "token_efficiency": 0.26562107710468613,
+        "relative_improvement": 49.97810617351857
+      }
+    },
+    "best_efficiency": {
+      "score": 1.8785040516506966,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 33.81307292971254,
+        "sbed_score": 13.573360443115234,
+        "generation_time": 0.39565014839172363,
+        "reference_summary": "Get the current date and time in UTC\n    :return:",
+        "generated_summary": "Technical Summary: Get the current date and time in UTC. Returns a datetime object with UTC timezone information.",
+        "summary_length": 18,
+        "token_efficiency": 1.8785040516506966,
+        "relative_improvement": 49.97810617351857
+      }
+    }
+  }
+}

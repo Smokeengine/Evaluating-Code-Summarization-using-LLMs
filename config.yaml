@@ -1,0 +1,17 @@
+{
+  "model_settings": {
+    "max_tokens": 100,
+    "temperature": 0.1,
+    "retry_attempts": 3,
+    "retry_delay": 2
+  },
+  "data_settings": {
+    "min_lines": 10,
+    "max_lines": 100,
+    "cache_samples": true
+  },
+  "logging": {
+    "level": "INFO",
+    "backup_count": 5
+  }
+}

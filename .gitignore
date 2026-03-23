@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.env.local
+*.log
+.DS_Store
+.ipynb_checkpoints/
+java/
+python/
+*.pkl
+*.gz
+data/codexglue/java/_train_data/
+logs/

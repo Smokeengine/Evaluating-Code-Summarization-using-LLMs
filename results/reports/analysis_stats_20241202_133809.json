@@ -1,0 +1,9 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 1.5365403538437616,
+    "avg_sbed": 50.53265380859375,
+    "avg_generation_time": 3.0355543295542398,
+    "total_samples": 6
+  },
+  "by_model": {
+    

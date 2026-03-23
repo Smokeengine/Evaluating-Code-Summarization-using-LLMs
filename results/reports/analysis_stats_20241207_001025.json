@@ -1,0 +1,103 @@
+{
+  "overall_metrics": {
+    "avg_bleu": 3.251851635754717,
+    "avg_sbed": 46.970550537109375,
+    "avg_generation_time": 3.9213162064552307,
+    "total_samples": 12
+  },
+  "by_model": {
+    "Claude": {
+      "bleu_score": {
+        "mean": 3.8029875843717766,
+        "std": 4.500676755857227
+      },
+      "sbed_score": {
+        "mean": 44.285282135009766,
+        "std": 10.10464096069336
+      },
+      "generation_time": 6.841887474060059
+    },
+    "GPT-3.5": {
+      "bleu_score": {
+        "mean": 5.097159183654644,
+        "std": 6.5337346966603205
+      },
+      "sbed_score": {
+        "mean": 47.04827880859375,
+        "std": 19.909820556640625
+      },
+      "generation_time": 1.2985068559646606
+    },
+    "GPT-4": {
+      "bleu_score": {
+        "mean": 0.8554081392377315,
+        "std": 0.47057730644446105
+      },
+      "sbed_score": {
+        "mean": 49.57807540893555,
+        "std": 8.21501350402832
+      },
+      "generation_time": 3.623554289340973
+    }
+  },
+  "by_language": {
+    "java": {
+      "bleu_score": 4.991028030111285,
+      "sbed_score": 54.5618782043457
+    },
+    "python": {
+      "bleu_score": 1.5126752413981495,
+      "sbed_score": 39.379207611083984
+    }
+  },
+  "best_performing_configs": {
+    "highest_bleu": {
+      "score": 14.665135417365574,
+      "config": {
+        "language": "java",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 14.665135417365574,
+        "sbed_score": 53.60237503051758,
+        "generation_time": 1.1876940727233887,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "Technical Summary: Efficiently emits ordered values to observer, handling concurrency and queue management.\n@param value the value to emit\n@param delayError flag indicating error handling delay\n@param disposable the disposable resource\n@param observer the target observer\n@param q the queue for buffering values\n@param wip the work-in-progress indicator",
+        "summary_length": 48,
+        "token_efficiency": 0.3055236545284495,
+        "relative_improvement": 1259.983608451836
+      }
+    },
+    "lowest_sbed": {
+      "score": 17.73711395263672,
+      "config": {
+        "language": "python",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 3.899828881387777,
+        "sbed_score": 17.73711395263672,
+        "generation_time": 0.5953781604766846,
+        "reference_summary": "str->list\n    Convert XML to URL List.\n    From Biligrab.",
+        "generated_summary": "Technical Summary: Convert XML data to a list of URLs. Parses XML using DOM parser and extracts URLs from specific nodes. From Biligrab.",
+        "summary_length": 23,
+        "token_efficiency": 0.16955777745164247,
+        "relative_improvement": 423.2277130054156
+      }
+    },
+    "best_efficiency": {
+      "score": 0.3055236545284495,
+      "config": {
+        "language": "java",
+        "model": "GPT-3.5",
+        "prompt_type": "few-shot",
+        "bleu_score": 14.665135417365574,
+        "sbed_score": 53.60237503051758,
+        "generation_time": 1.1876940727233887,
+        "reference_summary": "Makes sure the fast-path emits in order.\n@param value the value to emit or queue up\n@param delayError if true, errors are delayed until the source has terminated\n@param disposable the resource to dispose if the drain terminates",
+        "generated_summary": "Technical Summary: Efficiently emits ordered values to observer, handling concurrency and queue management.\n@param value the value to emit\n@param delayError flag indicating error handling delay\n@param disposable the disposable resource\n@param observer the target observer\n@param q the queue for buffering values\n@param wip the work-in-progress indicator",
+        "summary_length": 48,
+        "token_efficiency": 0.3055236545284495,
+        "relative_improvement": 1259.983608451836
+      }
+    }
+  }
+}
